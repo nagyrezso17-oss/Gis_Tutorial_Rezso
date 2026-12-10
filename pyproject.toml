@@ -1,0 +1,31 @@
+[project]
+name = "graz-service-area-r5py"
+version = "0.1.0"
+description = "Service areas in Graz with r5py: click a point, choose travel time limits and an arrival or departure time (marimo notebook)."
+# r5py needs Java (JDK 21 or newer), which is not installed by Python package managers.
+# Python 3.14 is excluded because support of all dependencies was not verified.
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    # Notebook and the click-on-map widget
+    "marimo>=0.25",
+    "anywidget",
+    "traitlets",
+    # Street network from OpenStreetMap
+    "osmnx>=2.0",
+    "geopandas>=1.0",
+    "shapely>=2.0",
+    "pandas",
+    "numpy",
+    "matplotlib",
+    # Routing with timetables
+    "r5py>=1.0",
+    # Helsinki sample data (street network and timetable) for trying r5py
+    "r5py.sampledata.helsinki",
+    # Interactive Kepler.gl map (import leafmap.kepler)
+    "leafmap",
+    "keplergl",
+]
+
+[tool.uv]
+# The repository holds a notebook, not an installable package.
+package = false

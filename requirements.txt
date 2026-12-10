@@ -1,0 +1,28 @@
+# Requirements for graz_service_area_r5py.py
+#
+# Install (inside your virtual environment):
+#     pip install -r requirements.txt
+#
+# NOT installed by pip: Java. r5py needs a JDK 21 or newer.
+# Check with `java -version`. On Windows: winget install Microsoft.OpenJDK.21
+
+# Notebook and the click-on-map widget
+marimo>=0.25
+anywidget
+traitlets
+
+# Street network from OpenStreetMap
+osmnx>=2.0          # bbox order (west, south, east, north) as in the course notebooks
+geopandas>=1.0      # GeoSeries.union_all() needs geopandas 1.0 or newer
+shapely>=2.0        # shapely.box()
+pandas
+numpy
+matplotlib
+
+# Routing with timetables (also installs JPype1, rasterio, scikit-learn, ...)
+r5py>=1.0           # class names TravelTimeMatrix / TransportNetwork
+r5py.sampledata.helsinki   # Helsinki sample data (street network and timetable) for trying r5py
+
+# Interactive Kepler.gl map (import leafmap.kepler), as in the course notebooks
+leafmap
+keplergl

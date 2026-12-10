@@ -1,0 +1,96 @@
+import marimo
+
+__generated_with = "0.25.2"
+app = marimo.App()
+
+
+@app.cell
+def _():
+    import marimo as mo
+    import r5py
+    import geopandas as gpd
+    import datetime
+
+    return datetime, gpd, r5py
+
+
+@app.cell
+def _(r5py):
+    # Load Helsinki sample data
+    import r5py.sampledata.helsinki as helsinki
+
+    network = r5py.TransportNetwork(
+        helsinki.osm_pbf,
+        [helsinki.gtfs]
+    )
+    return helsinki, network
+
+
+@app.cell
+def _(gpd, helsinki):
+    # Define origin points
+    origins = gpd.read_file(
+        helsinki.population_grid
+    )
+
+    origins.geometry = origins.geometry.centroid
+    return (origins,)
+
+
+@app.cell
+def _(gpd):
+    # Define destination
+    destinations = gpd.GeoDataFrame(
+        {"id": ["station"]},
+        geometry=gpd.points_from_xy(
+            [24.94152], [60.17066]
+        ),
+        crs="EPSG:4326"
+    )
+    return (destinations,)
+
+
+@app.cell
+def _(datetime, destinations, network, origins, r5py):
+    # Calculate travel times
+    travel_times = r5py.TravelTimeMatrix(
+        network,
+        origins=origins,
+        destinations=destinations,
+        departure=datetime.datetime(2022, 2, 22, 8, 30),
+        transport_modes=[
+            r5py.TransportMode.TRANSIT,
+            r5py.TransportMode.WALK
+        ],
+        snap_to_network=True
+    )
+    return (travel_times,)
+
+
+@app.cell
+def _(travel_times):
+    # Display results
+    travel_times.head(10)
+    return
+
+
+@app.cell
+def _(travel_times):
+    # Statistical analysis
+
+    travel_times.describe().reset_index()
+    return
+
+
+@app.cell
+def _(travel_times):
+    # Export results
+    travel_times.to_csv(
+        "travel_times.csv",
+        index=False
+    )
+    return
+
+
+if __name__ == "__main__":
+    app.run()
